@@ -1,0 +1,6 @@
+{
+  "name": "Dwaya 9rib",
+  "description": "Trouve la pharmacie la plus proche de toi au Maroc : de garde, de nuit ou ouverte maintenant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

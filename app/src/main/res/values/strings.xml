@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Dwaya 9rib</string>
+    <string name="app_subtitle">Trouve la pharmacie la plus proche de toi</string>
+    <string name="welcome_badge_darija">Marhba bik</string>
+    <string name="legal_title">Conditions d\'utilisation</string>
+    <string name="legal_checkbox_label">J\'ai lu et j\'accepte les conditions d\'utilisation.</string>
+    <string name="legal_accept_button">Accepter</string>
+    <string name="search_placeholder">Cherche une pharmacie ou une ville...</string>
+    <string name="city_all">Toutes</string>
+    <string name="filter_all">Toutes</string>
+    <string name="filter_de_garde">De Garde</string>
+    <string name="filter_de_nuit">Pharmacies de Nuit</string>
+    <string name="filter_open_now">Ouvertes maintenant</string>
+    <string name="badge_de_garde">De Garde</string>
+    <string name="badge_de_nuit">Pharmacie de Nuit</string>
+    <string name="badge_open">Ouvert</string>
+    <string name="badge_closed">Fermé</string>
+    <string name="action_whatsapp">WhatsApp</string>
+    <string name="action_call">Appeler / 3iyyet</string>
+    <string name="action_google_maps">Voir sur Google Maps</string>
+    <string name="footer_emergency">Dwaya 9rib - Pour les urgences appelez le 15.</string>
+    <string name="admin_button">Admin</string>
+    <string name="admin_title">Espace Admin</string>
+    <string name="admin_code_label">Code Admin</string>
+    <string name="admin_unlock_button">Accéder</string>
+    <string name="admin_wrong_code">Code incorrect. Réessayez.</string>
+    <string name="admin_logout">Déconnexion</string>
+    <string name="admin_tab_pharmacies">Pharmacies</string>
+    <string name="admin_tab_cities">Villes</string>
+    <string name="empty_city_title">Aucune pharmacie trouvée</string>
+    <string name="empty_city_subtitle">Mazal ma kaynach pharmacie hna. Essayez un autre filtre ou ajoutez-en depuis Admin.</string>
+    <string name="rating_saved_toast">Chokran ! Votre note a été enregistrée.</string>
+</resources>
