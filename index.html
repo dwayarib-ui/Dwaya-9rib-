@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دوايا قريب</title>
+  <button id="installBtn" style="display:none;background:#25D366;color:white;padding:10px 18px;border-radius:20px;border:none;font-weight:bold">📲 تثبيت التطبيق</button>
 <link rel="manifest" href="manifest.json">
 <style>
-body{font-family:system-ui;background:#f0fdf4;margin:0;padding:16px}
+body{font-family:system-ui;background:#f0fdf4;margin:0;padding:16px}<button id="langBtn" onclick="toggleLang()" style="background:white;color:black;padding:8px 14px;border-radius:20px;position:fixed;top:10px;left:10px;z-index:999">FR</button>
 h1{color:#065f46;text-align:center}
 input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:16px;box-sizing:border-box;margin-bottom:10px}
 .tabs{display:flex;gap:8px;margin:10px 0}
@@ -109,6 +110,21 @@ function answer(id,pharm,ok){let r=reqs.find(x=>x.id==id);if(!r)return;r.answers
 function renderAll(){let cityOptions=cities.map(c=>'<option value="'+c+'">'+c+'</option>').join('');document.getElementById('userCity').innerHTML=cityOptions;let pCityEl=document.getElementById('pCity');if(pCityEl)pCityEl.innerHTML=cityOptions;let qEl=document.getElementById('q');let q=qEl?qEl.value.toLowerCase():'';let cf=document.getElementById('cityFilter');if(cf)cf.innerHTML='<button class="'+(filter=='all'?'active':'')+'" onclick="setFilter(\'all\')">الكل</button><button class="'+(filter=='guard'?'active':'')+'" onclick="setFilter(\'guard\')">حراسة اليوم فقط</button>'+cities.map(c=>'<button class="'+(filter==c?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join('');let pharmHtml='';pharmacies.forEach(p=>{if(filter=='guard'&&!p.guard)return;if(filter!='all'&&filter!='guard'&&p.city!=filter)return;if(q&&!(p.name+p.addr+p.city).toLowerCase().includes(q))return;pharmHtml+='<div class="card"><b>'+p.name+'</b> '+(p.guard?'<span class="badge">حراسة اليوم</span>':'<span class="badge" style="background:#e5e7eb">مفتوحة</span>')+'<p>'+p.addr+' - '+p.city+'</p><p>'+p.phone+'</p><a class="btn call" href="tel:'+p.phone+'">اتصل</a><a class="btn wa" href="https://wa.me/'+p.wa+'">واتساب</a><a class="btn map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.addr)+'">الخريطة</a></div>';});let listEl=document.getElementById('list');if(listEl)listEl.innerHTML=pharmHtml||'<p>مكاين حتى صيدلية فهاد الفلتر</p>';let cl=document.getElementById('cityList');if(cl)cl.innerHTML=cities.map(c=>'<div style="padding:8px 0;border-top:1px solid #eee"><b>'+c+'</b> <button class="btn del" onclick="delCity(\''+c+'\')">مسح</button></div>').join('');let apl=document.getElementById('adminPharmList');if(apl)apl.innerHTML=pharmacies.map((p,idx)=>'<div style="border-top:1px solid #eee;padding:10px 0"><b>'+p.name+'</b> - '+p.city+' - '+(p.guard?'حراسة':'مفتوحة')+'<br><button class="btn guard" onclick="toggleGuard('+idx+')">بدل الحراسة</button><button class="btn del" onclick="delPharmacy('+idx+')">مسح</button></div>').join('')||'مكاين حتى صيدلية';let arl=document.getElementById('adminReqList');if(arl)arl.innerHTML=reqs.map(r=>'<div style="border-top:1px solid #eee;padding:10px 0"><b>'+r.med+'</b> - '+r.name+' - '+r.city+'<br>الاجوبة: '+Object.keys(r.answers).map(k=>k+': '+r.answers[k]).join(' | ')+'<br><button class="btn del" onclick="delReq('+r.id+')">مسح الطلب</button></div>').join('')||'مازال مكاين حتى طلب';let pharmReqs=reqs.map(r=>{let btns='';pharmacies.forEach(p=>{let a=r.answers[p.name]||'مازال ما جاوبش';btns+='<div style="border-top:1px solid #eee;padding:8px 0"><b>'+p.name+' ('+p.city+')</b> - '+a+'<br><button class="btn yes" onclick="answer('+r.id+',\''+p.name+'\',true)">كاين</button><button class="btn no" onclick="answer('+r.id+',\''+p.name+'\',false)">مكاينش</button></div>';});return '<div class="card"><b>'+r.med+'</b><p>'+r.name+' - '+r.city+'</p>'+btns+'</div>';}).join('')||'<p style="text-align:center">مازال مكاين حتى طلب</p>';document.getElementById('pharmList').innerHTML=pharmReqs;let myHtml=reqs.map(r=>{let ans='';for(let k in r.answers){let p=pharmacies.find(x=>x.name==k);if(p){let cls=r.answers[k].includes('كاين')?'ok':'nok';ans+='<div class="'+cls+'" style="padding:10px;border-radius:10px;margin-top:8px"><b>'+k+'</b>: '+r.answers[k]+(r.answers[k].includes('كاين')?' <br><a class="btn wa" href="https://wa.me/'+p.wa+'?text='+encodeURIComponent('سلام، شفت بلي عندكم '+r.med+'، واش مازال كاين؟')+'">تواصل واتساب</a>':'')+'</div>';}}return '<div class="card"><b>'+r.med+'</b><p>'+r.name+' - '+r.city+'</p>'+(ans||'<p style="color:#999">كيتسناو الجواب...</p>')+'</div>';}).join('');document.getElementById('myReqs').innerHTML=myHtml?'<h3>طلباتي</h3>'+myHtml:'';}
 if(window.location.search.includes('admin=1')){show('admin');}
 renderAll();
+ function toggleLang(){let b=document.getElementById('langBtn');if(b.innerText=='FR'){b.innerText='عربي';document.querySelector('h1').innerText='💊 Dwaya 9rib';}else{b.innerText='FR';document.querySelector('h1').innerText='💊 دوايا قريب';}}
+  let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e)=>{
+e.preventDefault();
+deferredPrompt=e;
+document.getElementById('installBtn').style.display='inline-block';
+});
+document.getElementById('installBtn').addEventListener('click', async ()=>{
+if(deferredPrompt){
+deferredPrompt.prompt();
+await deferredPrompt.userChoice;
+deferredPrompt=null;
+document.getElementById('installBtn').style.display='none';
+}
+});
 </script>
 </body>
 </html>
