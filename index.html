@@ -24,6 +24,7 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 </head>
 <body>
 <h1>دوايا قريب</h1>
+  <button id="installBtn" style="background:#16a34a;color:white;padding:12px 20px;border:0;border-radius:12px;font-size:16px;margin:10px">📲 ثبت التطبيق</button>
 <p style="text-align:center">جميع صيدليات المغرب</p>
 <div class="tabs">
 <button id="t1" class="active" onclick="show('user')">طلب دوا</button>
@@ -111,5 +112,35 @@ function renderAll(){let cityOptions=cities.map(c=>'<option value="'+c+'">'+c+'<
 if(window.location.search.includes('admin=1')){show('admin');}
 renderAll();
 </script>
+  <script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+document.getElementById('installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert('حل الموقع فـ Chrome و ورك على ⋮ و من بعد التثبيت وإنشاء اختصار');
+  }
+ <script>
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+document.getElementById('installBtn').onclick = async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+  } else {
+    alert('حل الموقع فـ Chrome و ورك على ⋮ و من بعد التثبيت وإنشاء اختصار');
+  }
+};
+</script> 
 </body>
 </html>
