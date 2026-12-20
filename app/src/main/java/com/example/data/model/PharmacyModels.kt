@@ -51,7 +51,7 @@ object SeedData {
     listOf(
       CityEntity(name = "Safi", latitude = 32.2994, longitude = -9.2372),
       CityEntity(name = "Essaouira", latitude = 31.5085, longitude = -9.7695),
-      CityEntity(name = "Casablanca", latitude = 33.5731, longitude = -7.5898),
+      
     )
 
   // Exact default pharmacies requested by user
