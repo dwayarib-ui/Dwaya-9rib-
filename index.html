@@ -1,3 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دوايا قريب - الصويرة</title>
+<style>
+body { font-family: sans-serif; background: #f0f8ff; padding: 15px; }
+h1 { text-align: center; color: #0a7a42; }
+.card { background: white; padding: 15px; margin: 10px 0; border-radius: 12px; box-shadow: 0 2px 5px #ccc; }
+.card h3 { margin: 0; color: #111; }
+.card p { margin: 5px 0; color: #555; }
+.phone { color: #0a7a42; font-weight: bold; font-size: 18px; text-decoration: none; }
+.garde { background: #ffcc00; padding: 3px 8px; border-radius: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>💊 دوايا قريب - الصويرة</h1>
+<div id="list"></div>
+
+<script>
 const pharmacies = [
   { name: "Pharmacie Azlef", address: "626 lot. Azlef, Essaouira", phone: "0524474232", garde: "ليل - اليوم" },
   { name: "Pharmacie Sidi Magdoul", address: "Lotiss. La Lagune lot 5 n°1, Essaouira", phone: "0524472935", garde: "نهار - اليوم" },
@@ -7,3 +28,16 @@ const pharmacies = [
   { name: "Pharmacie Oceana", address: "Route Douar Laarab, Essaouira", phone: "0707060694", garde: "لا" },
   { name: "Pharmacie Ibn Sina", address: "54 av. Akaba, Essaouira", phone: "0524470000", garde: "لا" },
 ];
+
+let html = "";
+pharmacies.forEach(p => {
+  html += `<div class="card">
+    <h3>${p.name} ${p.garde !== "لا" ? `<span class="garde">حراسة ${p.garde}</span>` : ""}</h3>
+    <p>${p.address}</p>
+    <a class="phone" href="tel:${p.phone}">📞 ${p.phone}</a>
+  </div>`;
+});
+document.getElementById("list").innerHTML = html;
+</script>
+</body>
+</html>
