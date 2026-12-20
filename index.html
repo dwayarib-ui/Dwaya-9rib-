@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -29,7 +28,6 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 <button id="t1" class="active" onclick="show('user')">👤 طلب دوا</button>
 <button id="t2" onclick="show('pharm')">🏥 الصيدليات</button>
 <button id="t3" onclick="show('req')">📋 الطلبات</button>
-<button id="t4" onclick="show('admin')">🔐 لوحتي</button>
 </div>
 
 <div id="userView">
@@ -49,15 +47,20 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 
 <div id="adminView" style="display:none">
 <div id="adminLogin" class="card">
-<b>🔐 دخول المسؤول</b><br><br>
-<input id="adminPass" type="password" placeholder="الكود السري">
+<b>🔐 دخول المسؤول - خاص بيك بوحدك</b><br><br>
+<input id="adminPass" type="password" placeholder="الكود السري ديالك">
 <button class="btn send" onclick="loginAdmin()">دخول</button>
-<p style="font-size:12px;color:#999">الكود الأولي:1444</p>
 </div>
 <div id="adminPanel" style="display:none">
+<div class="card" style="background:#fef3c7">
+<b>🔑 بدل الكود السري</b><br><br>
+<input id="newPass" type="password" placeholder="كتب الكود الجديد هنا">
+<button class="btn send" onclick="changePass()" style="background:#065f46">بدل الكود ✅</button>
+<p style="font-size:12px;color:#666">من هنا كتبدل الكود وقتما بغيتي، بلا GitHub</p>
+</div>
 <div class="card">
 <b>🏙️ زيد مدينة جديدة</b><br><br>
-<input id="newCity" placeholder="مثال: مراكش، أكادير، الدار البيضاء...">
+<input id="newCity" placeholder="مثال: مراكش، أكادير...">
 <button class="btn send" onclick="addCity()">زيد المدينة ✅</button>
 <div id="cityList"></div>
 </div>
@@ -69,87 +72,4 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 <input id="pWa" placeholder="واتساب - مثال: 212600000000">
 <input id="pAddr" placeholder="العنوان">
 <label><input type="checkbox" id="pGuard" style="width:auto"> حراسة اليوم ✅</label><br><br>
-<button class="btn send" onclick="addPharmacy()">زيد الصيدلية ✅</button>
-</div>
-<div class="card"><b>📋 الصيدليات ديالي</b><div id="adminPharmList"></div></div>
-</div>
-</div>
-
-<div style="margin-top:20px">
-<h3>جميع الصيدليات</h3>
-<input id="q" placeholder="قلب على صيدلية..." oninput="renderAll()">
-<div class="filter" id="cityFilter"></div>
-<div id="list"></div>
-</div>
-
-<script>
-let cities=JSON.parse(localStorage.getItem('cities')||'["الصويرة","آسفي"]');
-let pharmacies=JSON.parse(localStorage.getItem('pharmacies3')||JSON.stringify([
-{name:"صيدلية الأمل",city:"الصويرة",phone:"0524780000",wa:"212524780000",addr:"شارع محمد الخامس، الصويرة",guard:true},
-{name:"صيدلية النور",city:"الصويرة",phone:"0524781111",wa:"212524781111",addr:"حي الغزوة، الصويرة",guard:false},
-{name:"صيدلية الأطلس",city:"آسفي",phone:"0524620000",wa:"212524620000",addr:"شارع الرباط، آسفي",guard:true},
-{name:"صيدلية النجاح",city:"آسفي",phone:"0524621111",wa:"212524621111",addr:"سيدي بوزيد، آسفي",guard:false}
-]));
-let reqs=JSON.parse(localStorage.getItem('reqs')||'[]');
-let filter='all';
-function saveCities(){localStorage.setItem('cities',JSON.stringify(cities));}
-function savePharm(){localStorage.setItem('pharmacies3',JSON.stringify(pharmacies));}
-function save(){localStorage.setItem('reqs',JSON.stringify(reqs));renderAll();}
-function addCity(){
-let c=document.getElementById('newCity').value.trim();
-if(!c){alert('كتب سميت المدينة');return;}
-if(cities.includes(c)){alert('هاد المدينة كاينة');return;}
-cities.push(c);saveCities();document.getElementById('newCity').value='';renderAll();alert('تزادت المدينة ✅ '+c);
-}
-function delCity(c){
-if(!confirm('تمسح '+c+' و جميع الصيدليات ديالها؟'))return;
-cities=cities.filter(x=>x!=c);
-pharmacies=pharmacies.filter(p=>p.city!=c);
-saveCities();savePharm();renderAll();
-}
-function setFilter(f){filter=f;renderAll();}
-function loginAdmin(){if(document.getElementById('adminPass').value=='1234'){document.getElementById('adminLogin').style.display='none';document.getElementById('adminPanel').style.display='block';renderAll();}else alert('الكود غالط ❌');}
-function addPharmacy(){
-let name=document.getElementById('pName').value.trim();
-let city=document.getElementById('pCity').value;
-let phone=document.getElementById('pPhone').value.trim();
-let wa=document.getElementById('pWa').value.trim();
-let addr=document.getElementById('pAddr').value.trim();
-let guard=document.getElementById('pGuard').checked;
-if(!name||!phone){alert('عمر سميت الصيدلية و النمرة');return;}
-pharmacies.push({name:name,city:city,phone:phone,wa:wa||phone,addr:addr,guard:guard});
-savePharm();renderAll();alert('تزادت الصيدلية ✅');
-document.getElementById('pName').value='';document.getElementById('pPhone').value='';document.getElementById('pWa').value='';document.getElementById('pAddr').value='';
-}
-function delPharmacy(idx){if(confirm('تمسح هاد الصيدلية؟')){pharmacies.splice(idx,1);savePharm();renderAll();}}
-function toggleGuard(idx){pharmacies[idx].guard=!pharmacies[idx].guard;savePharm();renderAll();}
-function show(v){['userView','pharmView','reqView','adminView'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById(v+'View').style.display='block';['t1','t2','t3','t4'].forEach(id=>document.getElementById(id).className='');document.getElementById({user:'t1',pharm:'t2',req:'t3',admin:'t4'}[v]).className='active';renderAll();}
-function addReq(){let med=document.getElementById('medName').value.trim();let name=document.getElementById('userName').value.trim();let c=document.getElementById('userCity').value;if(!med||!name){alert('عمر سميت الدوا و سميتك');return;}reqs.unshift({id:Date.now(),med:med,name:name,city:c,answers:{}});document.getElementById('medName').value='';save();show('req');alert('تم إرسال طلبك ✅');}
-function answer(id,pharm,ok){let r=reqs.find(x=>x.id==id);if(!r)return;r.answers[pharm]=ok?'كاين ✅':'مكاينش ❌';save();}
-function renderAll(){
-let cityOptions=cities.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
-document.getElementById('userCity').innerHTML=cityOptions;
-document.getElementById('pCity').innerHTML=cityOptions;
-let q=(document.getElementById('q')?document.getElementById('q').value.toLowerCase():'');
-let filterHtml='<button class="'+(filter=='all'?'active':'')+'" onclick="setFilter(\'all\')">الكل</button><button class="'+(filter=='guard'?'active':'')+'" onclick="setFilter(\'guard\')">حراسة اليوم فقط 🌙</button>'+cities.map(c=>'<button class="'+(filter==c?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join('');
-document.getElementById('cityFilter').innerHTML=filterHtml;
-let pharmHtml='';
-pharmacies.forEach(p=>{
-if(filter=='guard'&&!p.guard)return;
-if(filter!='all'&&filter!='guard'&&p.city!=filter)return;
-if(q&&!(p.name+p.addr+p.city).toLowerCase().includes(q))return;
-pharmHtml+='<div class="card"><b>'+p.name+'</b> '+(p.guard?'<span class="badge">🌙 حراسة اليوم</span>':'<span class="badge" style="background:#e5e7eb">مفتوحة</span>')+'<p>📍 '+p.addr+' - '+p.city+'</p><p>📞 '+p.phone+'</p><a class="btn call" href="tel:'+p.phone+'">📞 اتصل</a><a class="btn wa" href="https://wa.me/'+p.wa+'">💬 واتساب</a><a class="btn map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.addr)+'">🗺️ الخريطة</a></div>';
-});
-document.getElementById('list').innerHTML=pharmHtml||'<p>مكاين حتى صيدلية فهاد الفلتر</p>';
-document.getElementById('cityList').innerHTML=cities.map(c=>'<div style="padding:8px 0;border-top:1px solid #eee"><b>'+c+'</b> <button class="btn del" onclick="delCity(\''+c+'\')">مسح</button></div>').join('');
-let adminHtml=pharmacies.map((p,idx)=>'<div style="border-top:1px solid #eee;padding:10px 0"><b>'+p.name+'</b> - '+p.city+' - '+(p.guard?'🌙 حراسة':'مفتوحة')+'<br><button class="btn guard" onclick="toggleGuard('+idx+')">بدل الحراسة</button><button class="btn del" onclick="delPharmacy('+idx+')">مسح 🗑️</button></div>').join('');
-document.getElementById('adminPharmList').innerHTML=adminHtml||'مكاين حتى صيدلية';
-let pharmReqs=reqs.map(r=>{let btns='';pharmacies.forEach(p=>{let a=r.answers[p.name]||'مازال ما جاوبش';btns+='<div style="border-top:1px solid #eee;padding:8px 0"><b>'+p.name+' ('+p.city+')</b> - '+a+'<br><button class="btn yes" onclick="answer('+r.id+',\''+p.name+'\',true)">كاين ✅</button><button class="btn no" onclick="answer('+r.id+',\''+p.name+'\',false)">مكاينش ❌</button></div>';});return '<div class="card"><b>💊 '+r.med+'</b><p>👤 '+r.name+' - '+r.city+'</p>'+btns+'</div>';}).join('')||'<p style="text-align:center">مازال مكاين حتى طلب</p>';
-document.getElementById('pharmList').innerHTML=pharmReqs;
-let userReqs=reqs.map(r=>{let ans='';for(let k in r.answers){let p=pharmacies.find(x=>x.name==k);if(p){let cls=r.answers[k].includes('كاين')?'ok':'nok';ans+='<div class="'+cls+'" style="padding:10px;border-radius:10px;margin-top:8px"><b>'+k+'</b>: '+r.answers[k]+(r.answers[k].includes('كاين')?' <br><a class="btn wa" href="https://wa.me/'+p.wa+'?text='+encodeURIComponent('سلام، شفت بلي عندكم '+r.med+'، واش مازال كاين؟')+'">تواصل واتساب 💬</a>':'')+'</div>';}}return '<div class="card"><b>💊 '+r.med+'</b><p>👤 '+r.name+' - '+r.city+'</p>'+(ans||'<p style="color:#999">كيتسناو الجواب...</p>')+'</div>';}).join('')||'<p style="text-align:center">مازال مكاين حتى طلب</p>';
-document.getElementById('reqList').innerHTML=userReqs;
-}
-renderAll();
-</script>
-</body>
-</html>
+<button class="btn send" onclick="addPharmacy()">زيد الصيدلية ✅</button
