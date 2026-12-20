@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,7 +13,10 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size
 .tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#dcfce7;font-weight:bold}
 .tabs button.active{background:#16a34a;color:#fff}
 .card{background:#fff;padding:14px;border-radius:14px;margin-bottom:10px}
-.card a{display:inline-block;margin-top:6px;background:#16a34a;color:#fff;padding:9px 14px;border-radius:10px;text-decoration:none}
+.btn{display:inline-block;margin:6px 4px 0 0;padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff;font-weight:bold;font-size:14px}
+.call{background:#16a34a}
+.wa{background:#25D366}
+.map{background:#2563eb}
 .badge{background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:12px}
 </style>
 </head>
@@ -29,19 +33,19 @@ input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size
 let city='essaouira';
 let data={
 essaouira:[
-{name:"صيدلية الأمل",area:"المدينة القديمة",phone:"0524780000",addr:"شارع محمد الخامس، الصويرة"},
-{name:"صيدلية النور",area:"الغزوة",phone:"0524781111",addr:"حي الغزوة، الصويرة"}
+{name:"صيدلية الأمل",area:"المدينة القديمة",phone:"0524780000",wa:"212524780000",addr:"شارع محمد الخامس، الصويرة"},
+{name:"صيدلية النور",area:"الغزوة",phone:"0524781111",wa:"212524781111",addr:"حي الغزوة، الصويرة"}
 ],
 safi:[
-{name:"صيدلية الأطلس",area:"المدينة القديمة",phone:"0524620000",addr:"شارع الرباط، آسفي"},
-{name:"صيدلية النجاح",area:"سيدي بوزيد",phone:"0524621111",addr:"سيدي بوزيد، آسفي"}
+{name:"صيدلية الأطلس",area:"المدينة القديمة",phone:"0524620000",wa:"212524620000",addr:"شارع الرباط، آسفي"},
+{name:"صيدلية النجاح",area:"سيدي بوزيد",phone:"0524621111",wa:"212524621111",addr:"سيدي بوزيد، آسفي"}
 ]
 };
 function setCity(c){city=c;document.getElementById('b1').className=c=='essaouira'?'active':'';document.getElementById('b2').className=c=='safi'?'active':'';render();}
 function render(){
 let q=document.getElementById('q').value.toLowerCase();
 let list=data[city].filter(p=>(p.name+p.area).toLowerCase().includes(q));
-document.getElementById('list').innerHTML=list.map(p=>'<div class="card"><b>'+p.name+'</b> <span class="badge">حراسة اليوم</span><p>📍 '+p.addr+'</p><p>📞 '+p.phone+'</p><a href="tel:'+p.phone+'">اتصل الآن</a></div>').join('');
+document.getElementById('list').innerHTML=list.map(p=>'<div class="card"><b>'+p.name+'</b> <span class="badge">حراسة اليوم</span><p>📍 '+p.addr+'</p><p>📞 '+p.phone+'</p><a class="btn call" href="tel:'+p.phone+'">📞 اتصل</a><a class="btn wa" href="https://wa.me/'+p.wa+'?text='+encodeURIComponent('سلام، واش عندكم هاد الدوا؟')+'">💬 واتساب</a><a class="btn map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.addr)+'">🗺️ الخريطة</a></div>').join('');
 }
 render();
 </script>
