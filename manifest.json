@@ -7,14 +7,14 @@
   "theme_color": "#065f46",
   "icons": [
     {
-      "src": "IMG-20261220-WA0179.webp",
+      "src": "IMG-20261220-WA1649.jpg",
       "sizes": "192x192",
-      "type": "image/webp"
+      "type": "image/jpeg"
     },
     {
-      "src": "IMG-20261220-WA0179.webp",
+      "src": "IMG-20261220-WA6289.jpg",
       "sizes": "512x512",
-      "type": "image/webp",
+      "type": "image/jpeg",
       "purpose": "any maskable"
     }
   ]
