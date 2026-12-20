@@ -1,1 +1,49 @@
-
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوايا قريب</title>
+<style>
+body{font-family:system-ui;background:#f0fdf4;margin:0;padding:16px}
+h1{color:#065f46;text-align:center}
+input{width:100%;padding:14px;border-radius:12px;border:1px solid #ddd;font-size:16px;box-sizing:border-box}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs button{flex:1;padding:12px;border:0;border-radius:12px;background:#dcfce7;font-weight:bold}
+.tabs button.active{background:#16a34a;color:#fff}
+.card{background:#fff;padding:14px;border-radius:14px;margin-bottom:10px}
+.card a{display:inline-block;margin-top:6px;background:#16a34a;color:#fff;padding:9px 14px;border-radius:10px;text-decoration:none}
+.badge{background:#fef3c7;padding:3px 8px;border-radius:20px;font-size:12px}
+</style>
+</head>
+<body>
+<h1>💊 دوايا قريب</h1>
+<p style="text-align:center">صيدليات الحراسة - الصويرة و آسفي</p>
+<input id="q" placeholder="قلب على صيدلية..." oninput="render()">
+<div class="tabs">
+<button id="b1" class="active" onclick="setCity('essaouira')">الصويرة</button>
+<button id="b2" onclick="setCity('safi')">آسفي</button>
+</div>
+<div id="list"></div>
+<script>
+let city='essaouira';
+let data={
+essaouira:[
+{name:"صيدلية الأمل",area:"المدينة القديمة",phone:"0524780000",addr:"شارع محمد الخامس، الصويرة"},
+{name:"صيدلية النور",area:"الغزوة",phone:"0524781111",addr:"حي الغزوة، الصويرة"}
+],
+safi:[
+{name:"صيدلية الأطلس",area:"المدينة القديمة",phone:"0524620000",addr:"شارع الرباط، آسفي"},
+{name:"صيدلية النجاح",area:"سيدي بوزيد",phone:"0524621111",addr:"سيدي بوزيد، آسفي"}
+]
+};
+function setCity(c){city=c;document.getElementById('b1').className=c=='essaouira'?'active':'';document.getElementById('b2').className=c=='safi'?'active':'';render();}
+function render(){
+let q=document.getElementById('q').value.toLowerCase();
+let list=data[city].filter(p=>(p.name+p.area).toLowerCase().includes(q));
+document.getElementById('list').innerHTML=list.map(p=>'<div class="card"><b>'+p.name+'</b> <span class="badge">حراسة اليوم</span><p>📍 '+p.addr+'</p><p>📞 '+p.phone+'</p><a href="tel:'+p.phone+'">اتصل الآن</a></div>').join('');
+}
+render();
+</script>
+</body>
+</html>
