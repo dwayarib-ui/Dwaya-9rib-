@@ -129,6 +129,7 @@ document.getElementById('installBtn').addEventListener('click',async()=>{
 if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}
 else{alert('ورك على ⋮ الفوق، و ختار تثبيت التطبيق / Add to Home screen');}
 });
+ if(!location.search.includes('admin=1')){document.getElementById('t2').style.display='none';}
 </script>
 </body>
 </html>
