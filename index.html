@@ -141,6 +141,10 @@ document.getElementById('installBtn').onclick = async () => {
     alert('حل الموقع فـ Chrome و ورك على ⋮ و من بعد التثبيت وإنشاء اختصار');
   }
 };
+    if (window.location.search.includes('admin=1')) {
+var btn = document.getElementById('installBtn');
+if (btn) btn.style.display = 'none';
+    } 
 </script> 
 </body>
 </html>
