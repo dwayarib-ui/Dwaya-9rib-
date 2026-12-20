@@ -109,22 +109,23 @@ function renderAll(){let cityOptions=cities.map(c=>'<option value="'+c+'">'+c+'<
 if(window.location.search.includes('admin=1')){show('admin');}
 renderAll();
  function toggleLang(){let b=document.getElementById('langBtn');if(b.innerText=='FR'){b.innerText='عربي';document.querySelector('h1').innerText='💊 Dwaya 9rib';}else{b.innerText='FR';document.querySelector('h1').innerText='💊 دوايا قريب';}}
-  let deferredPrompt;
-window.addEventListener('beforeinstallprompt', (e)=>{
-e.preventDefault();
-deferredPrompt=e;
-document.getElementById('installBtn').style.display='inline-block';
+ let deferredPrompt = null;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.style.display = 'inline-block';
 });
-document.getElementById('installBtn').addEventListener('click', async ()=>{
-if(deferredPrompt){
-deferredPrompt.prompt();
-await deferredPrompt.userChoice;
-deferredPrompt=null;
-document.getElementById('installBtn').style.display='none';
-}
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) {
+    alert('التطبيق مثبت دابا، ولا حل الموقع من Chrome و ورك على ⋮ و ختار تثبيت التطبيق');
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.style.display = 'none';
 });
- if(!location.search.includes('admin=1')){document.getElementById('t2').style.display='none';}
- document.getElementById('installBtn').style.display='inline-block';
 </script>
  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 </body>
