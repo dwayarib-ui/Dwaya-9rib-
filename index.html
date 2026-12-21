@@ -89,14 +89,14 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 <script>
  const APP_VERSION = "v2";
 if (localStorage.getItem("app_version") !== APP_VERSION) {
-  localStorage.removeItem("pharmacies");
+  localStorage.removeItem("pharmacies3");
   localStorage.setItem("app_version", APP_VERSION);
 }
 let MY_SECRET_CODE = "ahrif.2000@";
 function getPass(){return localStorage.getItem('adminPass') || MY_SECRET_CODE;}
 function changePass(){let np=document.getElementById('newPass').value.trim();if(np.length<4){alert('الكود خاصو يكون 4 على الأقل');return;}localStorage.setItem('adminPass',np);document.getElementById('newPass').value='';alert('تبدل الكود');}
 let cities=JSON.parse(localStorage.getItem('cities')||'["الصويرة","آسفي"]');
-let pharmacies=JSON.parse(localStorage.getItem('pharmacies3')||JSON.stringify([{name:"صيدلية الأمل",city:"الصويرة",phone:"0524780000",wa:"212524780000",addr:"شارع محمد الخامس، الصويرة",guard:true},{name:"صيدلية النور",city:"الصويرة",phone:"0524781111",wa:"212524781111",addr:"حي الغزوة، الصويرة",guard:false},{name:"صيدلية الأطلس",city:"آسفي",phone:"0524620000",wa:"212524620000",addr:"شارع الرباط، آسفي",guard:true},{name:"صيدلية النجاح",city:"آسفي",phone:"0524621111",wa:"212524621111",addr:"سيدي بوزيد، آسفي",guard:false}]));
+let pharmacies=JSON.parse(localStorage.getItem('pharmacies3'))||[];
 let reqs=JSON.parse(localStorage.getItem('reqs')||'[]');
 let filter='all';
 function saveCities(){localStorage.setItem('cities',JSON.stringify(cities));}
