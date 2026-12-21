@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"
+ <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
 <link rel="manifest" href="manifest.json">
  <style>
 body{font-family:system-ui;background:#f0fdf4;margin:0;padding:16px}<button id="langBtn" onclick="toggleLang()" style="background:white;color:black;padding:8px 14px;border-radius:20px;position:fixed;top:10px;left:10px;z-index:999">FR</button>
@@ -84,6 +87,11 @@ input,select{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;fo
 </div>
 
 <script>
+ const APP_VERSION = "v2";
+if (localStorage.getItem("app_version") !== APP_VERSION) {
+  localStorage.removeItem("pharmacies");
+  localStorage.setItem("app_version", APP_VERSION);
+}
 let MY_SECRET_CODE = "ahrif.2000@";
 function getPass(){return localStorage.getItem('adminPass') || MY_SECRET_CODE;}
 function changePass(){let np=document.getElementById('newPass').value.trim();if(np.length<4){alert('الكود خاصو يكون 4 على الأقل');return;}localStorage.setItem('adminPass',np);document.getElementById('newPass').value='';alert('تبدل الكود');}
