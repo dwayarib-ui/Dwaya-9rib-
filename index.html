@@ -222,5 +222,14 @@ function notifyNewOrder(med, name){
 }
 window.notifyNewOrder = notifyNewOrder;
 </script>
+ <script>
+// مسح قسري للطلبات القديمة المحفوظة فالتيليفون
+if(localStorage.getItem('forceClearV2')!=='1'){
+  localStorage.removeItem('reqs');
+  localStorage.removeItem('requests');
+  localStorage.setItem('forceClearV2','1');
+  location.reload();
+}
+ </script>
 </body>
 </html>
