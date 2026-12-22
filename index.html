@@ -109,7 +109,21 @@ function loginAdmin(){if(document.getElementById('adminPass').value==getPass()){
 function addPharmacy(){let name=document.getElementById('pName').value.trim();let city=document.getElementById('pCity').value;let phone=document.getElementById('pPhone').value.trim();let wa=document.getElementById('pWa').value.trim();let addr=document.getElementById('pAddr').value.trim();let guard=document.getElementById('pGuard').checked;if(!name||!phone){alert('عمر سميت الصيدلية و النمرة');return;}pharmacies.push({name:name,city:city,phone:phone,wa:wa||phone,addr:addr,guard:guard});savePharm();renderAll();alert('تزادت الصيدلية');document.getElementById('pName').value='';document.getElementById('pPhone').value='';document.getElementById('pWa').value='';document.getElementById('pAddr').value='';}
 function delPharmacy(idx){if(confirm('تمسح هاد الصيدلية؟')){pharmacies.splice(idx,1);savePharm();renderAll();}}
 function toggleGuard(idx){pharmacies[idx].guard=!pharmacies[idx].guard;savePharm();renderAll();}
-function delReq(id){if(confirm('تمسح هاد الطلب؟')){reqs=reqs.filter(r=>r.id!=id);save();}}
+async function delReq(id){
+if(!confirm('واش بغيتي تمسح هاد الطلب؟')) return;
+try{
+if(window.db && window.fb){
+let mod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+let q = mod.query(mod.collection(window.db, "orders"), mod.where("id", "==", id));
+let snap = await mod.getDocs(q);
+for(let d of snap.docs){ await mod.deleteDoc(d.ref); }
+}
+}catch(e){ console.log(e); }
+reqs = reqs.filter(r=>r.id!==id);
+save();
+try{ renderAdmin(); }catch(e){}
+try{ renderReqs(); }catch(e){}
+}
 function show(v){['userView','pharmView','adminView'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById(v+'View').style.display='block';['t1','t2'].forEach(id=>{let e=document.getElementById(id);if(e)e.className='';});let map={user:'t1',pharm:'t2'};if(map[v])document.getElementById(map[v]).className='active';renderAll();}
 async function addReq(){
 let med=document.getElementById('medName').value.trim();
