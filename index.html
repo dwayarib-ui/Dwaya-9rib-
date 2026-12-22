@@ -168,5 +168,22 @@ const db = getFirestore(app);
 window.db = db;
 window.fb = { collection, addDoc, onSnapshot, query, orderBy };
 </script>
+ <script type="module">
+import { onSnapshot, query, orderBy, collection, getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+// إذا كان db موجود، نبدا نسمع الطلبات الجديدة
+if(window.db){
+  const q = query(collection(window.db, "orders"), orderBy("id", "desc"));
+  onSnapshot(q, (snap)=>{
+    let arr=[];
+    snap.forEach(d=>arr.push(d.data()));
+    if(arr.length>0){
+      reqs = arr;
+      try{ save(); }catch(e){}
+      try{ renderAdmin(); }catch(e){}
+      try{ renderReqs(); }catch(e){}
+    }
+  });
+}
+</script>
 </body>
 </html>
