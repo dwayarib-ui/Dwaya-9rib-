@@ -185,5 +185,28 @@ if(window.db){
   });
 }
 </script>
+ <script>
+// طلب الإذن ديال الإشعارات
+if("Notification" in window && Notification.permission==="default"){
+  Notification.requestPermission();
+}
+let lastCount = 0;
+function notifyNewOrder(med, name){
+  // صوت
+  try{
+    let a = new Audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg");
+    a.play();
+  }catch(e){}
+  // اهتزاز
+  try{ navigator.vibrate([200,100,200]); }catch(e){}
+  // إشعار
+  if("Notification" in window && Notification.permission==="granted"){
+    new Notification("طلب جديد 💊", {body: name + " طلب: " + med});
+  } else {
+    alert("طلب جديد: " + med + " من " + name);
+  }
+}
+window.notifyNewOrder = notifyNewOrder;
+</script>
 </body>
 </html>
