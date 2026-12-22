@@ -111,7 +111,22 @@ function delPharmacy(idx){if(confirm('تمسح هاد الصيدلية؟')){phar
 function toggleGuard(idx){pharmacies[idx].guard=!pharmacies[idx].guard;savePharm();renderAll();}
 function delReq(id){if(confirm('تمسح هاد الطلب؟')){reqs=reqs.filter(r=>r.id!=id);save();}}
 function show(v){['userView','pharmView','adminView'].forEach(id=>document.getElementById(id).style.display='none');document.getElementById(v+'View').style.display='block';['t1','t2'].forEach(id=>{let e=document.getElementById(id);if(e)e.className='';});let map={user:'t1',pharm:'t2'};if(map[v])document.getElementById(map[v]).className='active';renderAll();}
-function addReq(){let med=document.getElementById('medName').value.trim();let name=document.getElementById('userName').value.trim();let c=document.getElementById('userCity').value;if(!med||!name){alert('عمر سميت الدوا و سميتك');return;}reqs.unshift({id:Date.now(),med:med,name:name,city:c,answers:{}});document.getElementById('medName').value='';save();alert('تم إرسال طلبك');}
+async function addReq(){
+let med=document.getElementById('medName').value.trim();
+let name=document.getElementById('userName').value.trim();
+let c=document.getElementById('userCity').value;
+if(!med||!name){alert('عمر سميت الدوا و سميتك');return;}
+let newReq={id:Date.now(),med:med,name:name,city:c,answers:{},time:new Date().toLocaleString('fr-MA')};
+try{
+if(window.fb && window.db){
+await window.fb.addDoc(window.fb.collection(window.db,"orders"), newReq);
+}
+}catch(e){console.log(e);}
+reqs.unshift(newReq);
+document.getElementById('medName').value='';
+save();
+alert('تم إرسال طلبك');
+}
 function answer(id,pharm,ok){let r=reqs.find(x=>x.id==id);if(!r)return;r.answers[pharm]=ok?'كاين':'مكاينش';save();}
 function renderAll(){let cityOptions=cities.map(c=>'<option value="'+c+'">'+c+'</option>').join('');document.getElementById('userCity').innerHTML=cityOptions;let pCityEl=document.getElementById('pCity');if(pCityEl)pCityEl.innerHTML=cityOptions;let qEl=document.getElementById('q');let q=qEl?qEl.value.toLowerCase():'';let cf=document.getElementById('cityFilter');if(cf)cf.innerHTML='<button class="'+(filter=='all'?'active':'')+'" onclick="setFilter(\'all\')">الكل</button><button class="'+(filter=='guard'?'active':'')+'" onclick="setFilter(\'guard\')">حراسة اليوم فقط</button>'+cities.map(c=>'<button class="'+(filter==c?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join('');let pharmHtml='';pharmacies.forEach(p=>{if(filter=='guard'&&!p.guard)return;if(filter!='all'&&filter!='guard'&&p.city!=filter)return;if(q&&!(p.name+p.addr+p.city).toLowerCase().includes(q))return;pharmHtml+='<div class="card"><b>'+p.name+'</b> '+(p.guard?'<span class="badge">حراسة اليوم</span>':'<span class="badge" style="background:#e5e7eb">مفتوحة</span>')+'<p>'+p.addr+' - '+p.city+'</p><p>'+p.phone+'</p><a class="btn call" href="tel:'+p.phone+'">اتصل</a><a class="btn wa" href="https://wa.me/'+p.wa+'">واتساب</a><a class="btn map" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+' '+p.addr)+'">الخريطة</a></div>';});let listEl=document.getElementById('list');if(listEl)listEl.innerHTML=pharmHtml||'<p>مكاين حتى صيدلية فهاد الفلتر</p>';let cl=document.getElementById('cityList');if(cl)cl.innerHTML=cities.map(c=>'<div style="padding:8px 0;border-top:1px solid #eee"><b>'+c+'</b> <button class="btn del" onclick="delCity(\''+c+'\')">مسح</button></div>').join('');let apl=document.getElementById('adminPharmList');if(apl)apl.innerHTML=pharmacies.map((p,idx)=>'<div style="border-top:1px solid #eee;padding:10px 0"><b>'+p.name+'</b> - '+p.city+' - '+(p.guard?'حراسة':'مفتوحة')+'<br><button class="btn guard" onclick="toggleGuard('+idx+')">بدل الحراسة</button><button class="btn del" onclick="delPharmacy('+idx+')">مسح</button></div>').join('')||'مكاين حتى صيدلية';let arl=document.getElementById('adminReqList');if(arl)arl.innerHTML=reqs.map(r=>'<div style="border-top:1px solid #eee;padding:10px 0"><b>'+r.med+'</b> - '+r.name+' - '+r.city+'<br>الاجوبة: '+Object.keys(r.answers).map(k=>k+': '+r.answers[k]).join(' | ')+'<br><button class="btn del" onclick="delReq('+r.id+')">مسح الطلب</button></div>').join('')||'مازال مكاين حتى طلب';let pharmReqs=reqs.map(r=>{let btns='';pharmacies.forEach(p=>{let a=r.answers[p.name]||'مازال ما جاوبش';btns+='<div style="border-top:1px solid #eee;padding:8px 0"><b>'+p.name+' ('+p.city+')</b> - '+a+'<br><button class="btn yes" onclick="answer('+r.id+',\''+p.name+'\',true)">كاين</button><button class="btn no" onclick="answer('+r.id+',\''+p.name+'\',false)">مكاينش</button></div>';});return '<div class="card"><b>'+r.med+'</b><p>'+r.name+' - '+r.city+'</p>'+btns+'</div>';}).join('')||'<p style="text-align:center">مازال مكاين حتى طلب</p>';document.getElementById('pharmList').innerHTML=pharmReqs;let myHtml=reqs.map(r=>{let ans='';for(let k in r.answers){let p=pharmacies.find(x=>x.name==k);if(p){let cls=r.answers[k].includes('كاين')?'ok':'nok';ans+='<div class="'+cls+'" style="padding:10px;border-radius:10px;margin-top:8px"><b>'+k+'</b>: '+r.answers[k]+(r.answers[k].includes('كاين')?' <br><a class="btn wa" href="https://wa.me/'+p.wa+'?text='+encodeURIComponent('سلام، شفت بلي عندكم '+r.med+'، واش مازال كاين؟')+'">تواصل واتساب</a>':'')+'</div>';}}return '<div class="card"><b>'+r.med+'</b><p>'+r.name+' - '+r.city+'</p>'+(ans||'<p style="color:#999">كيتسناو الجواب...</p>')+'</div>';}).join('');document.getElementById('myReqs').innerHTML=myHtml?'<h3>طلباتي</h3>'+myHtml:'';}
 if(window.location.search.includes('admin=1')){show('admin');}
@@ -136,5 +151,22 @@ installBtn.addEventListener('click', async () => {
 });
 </script>
  <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBX4UjRnGSmx6CfyQ97DthCqNwwvrNqWRQ",
+  authDomain: "dwaya-9rib.firebaseapp.com",
+  projectId: "dwaya-9rib",
+  storageBucket: "dwaya-9rib.firebasestorage.app",
+  messagingSenderId: "168865365645",
+  appId: "1:168865365645:web:776f654810fdde3fb02cc4"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.db = db;
+window.fb = { collection, addDoc, onSnapshot, query, orderBy };
+</script>
 </body>
 </html>
